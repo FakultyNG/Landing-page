@@ -1,23 +1,17 @@
-export const AdvantageSec_Data = [
+export const advantageData = [
     {
-        title: 'Affordable Access',
-        description: 'Pay only for what you watch, starting from ₦100 ($0.20 / 14 Dalasis). no subscriptions, no commitments.',
-        icon: '/lock.svg'
+        title: 'Curated discovery',
+        description: 'A considered selection of African and Black entertainment, brought together in one experience.',
+        icon: '/content.svg',
     },
     {
-        title: 'Easy Monetization',
-        description: 'Instant and direct earnings via PPV monetization model, specially tailored for creators.',
-        icon: '/earn.svg'
+        title: 'Flexible access',
+        description: 'Choose the entertainment you want to enjoy, without the pressure of a traditional subscription.',
+        icon: '/lock.svg',
     },
     {
-        title: 'Diverse Content',
-        description: 'Access variety of fresh, high-quality content, from live sports, reality TV to podcasts and more.',
-        icon: '/content.svg'
+        title: 'Culture at the centre',
+        description: 'Stories, voices, and experiences that reflect the depth of African and global Black culture.',
+        icon: '/globe.svg',
     },
-    {
-        title: 'Shorter publishing time',
-        description: 'Enjoy an easy publishing process that gets your content live faster, reaching viewers instantly.',
-        icon: '/time.svg'
-    },
-    // Add more advantage items here
 ]

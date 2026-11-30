@@ -1,184 +1,60 @@
 'use client'
 
-import { AppButton, Carousel } from '@/components'
+import Image from 'next/image'
+import Link from 'next/link'
+import { motion as m } from 'framer-motion'
+import Carousel from '@/components/Carousel'
 import Wrapper from '@/components/Wrapper'
-import { manrope_500, manrope_600, montserrat_700, montserrat_800 } from '@/configs/fonts'
-import React, { useRef, useState } from 'react';
-import { motion as m, useInView } from 'framer-motion'
-import Image from 'next/image';
-import { container, fadeIn } from '@/utils/variants'
+import { manrope_500, manrope_600, montserrat_800 } from '@/configs/fonts'
 
-
-
-export const ImagesData = [
-    '/girls.png',
-    '/night.png',
-    '/content-creators.png',
-    '/lastPic.png',
-]
-
-const brandsImg = [
-    '/tabLogo.svg',
-    '/chineese.svg',
-    '/kyriba.svg',
-    '/petco.svg',
-    '/rakuten.svg',
-    '/kohls.svg',
-    '/quantum.svg',
-    '/quora.svg',
+const showcaseImages = [
+    { src: '/girls.png', alt: 'Friends enjoying entertainment together' },
+    { src: '/night.png', alt: 'An evening entertainment experience' },
+    { src: '/content-creators.png', alt: 'African storytellers creating entertainment' },
+    { src: '/lastPic.png', alt: 'A Reeplay entertainment moment' },
 ]
 
 function HeroSection() {
-    const [showModal, setShowModal] = useState<boolean>(false);
-    const ref = useRef(null);
-    const isInView2 = useInView(ref, { once: true });
-
     return (
-        <main className='bg-black mt-5 pb-2 xl:pb-7 overflow-hidden'>
-            <Wrapper className=''>
-                <div className='items-center flex flex-col mt-5'>
-                    <m.h5 initial={{ y: 100, opacity: 0, }}
-                        animate={{ y: 0, opacity: 1 }}
-                        transition={{ duration: 0.5, delay: 0.8 }}
-                        className={`${montserrat_800.className} font-extrabold md:max-w-[85%] text-[28px] md:text-4xl lg:text-[58px] leading-[37px] lg:leading-[67px] mb-7 text-center text-gray_white`}>
-                        Reeplay, The Future Of Black Entertainment
-                    </m.h5>
-
-                    <m.p
-                        initial={{ y: 100, opacity: 0, }}
-                        animate={{ y: 0, opacity: 1 }}
-                        transition={{ duration: 0.5, delay: 1 }}
-                        className={`${manrope_500.className} md:max-w-[68%] text-sm md:text-base text-white_2 font-medium text-center leading-[25px] md:leading-[29px]`}>Best Black and African Entertainment — live or on-demand — from as low as ₦100 ($0.2/14 Dalasis) per view. No subscriptions. Just pure entertainment, anytime.
-                        Affordable for viewers. Empowering for creators.</m.p>
-
-                    <m.div initial={{ y: 100, opacity: 0, }}
-                        animate={{ y: 0, opacity: 1 }}
-                        transition={{ duration: 0.5, delay: 1.1 }} className='mt-8 md:mt-10 lg:mt-8'>
-                        <>
-                            {!showModal ?
-                                <AppButton
-                                    className='px-12 py-[15px] lg:py-5 lg:rounded-[40px] rounded-[30px] text-base text-gray_white font-semibold'
-                                    title='Get Started'
-                                    bgColor='bg-bgRed'
-                                    arrowLeft
-                                    onClick={() => setShowModal(!showModal)}
-                                />
-                                : <m.div
-                                    initial={{ y: 40, opacity: 0, }}
-                                    animate={{ y: 0, opacity: 1 }}
-                                    transition={{ duration: 0.5, delay: 0.2 }}
-                                    className='w-[296px] mt-5 border border-[#434343] rounded-[24px] bg-black px-5 py-3 pb-5'>
-
-                                    <div onClick={() => setShowModal(!showModal)} className='ml-auto w-fit cursor-pointer'>
-                                        <Image src='/close.svg' width={20} height={20} alt='close icon' />
-                                    </div>
-
-                                    <h6 className={`${montserrat_700.className} text-xl text-bgRed text-center my-1.5`}>Join the waitlist</h6>
-                                    <p className={`${manrope_500.className} text-sm text-white_2 text-center`}>Scroll down to find waitlist category <br /> that fits your interest.</p>
-                                </m.div>}
-                        </>
+        <main className='overflow-hidden bg-black pb-10 pt-4 sm:pb-14 lg:pb-20'>
+            <Wrapper>
+                <div className='mx-auto flex max-w-[980px] flex-col items-center py-10 text-center sm:py-14 lg:py-20'>
+                    <m.p initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.5 }} className={`${manrope_600.className} text-xs font-semibold uppercase tracking-[0.26em] text-[#F69392] sm:text-sm`}>
+                        Entertainment, thoughtfully selected
+                    </m.p>
+                    <m.h1 initial={{ y: 36, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.65, delay: 0.1 }} className={`${montserrat_800.className} mt-5 text-[34px] font-extrabold leading-[1.08] text-gray_white sm:text-5xl lg:text-[64px]`}>
+                        Black entertainment,<br className='hidden sm:block' /> curated for you.
+                    </m.h1>
+                    <m.p initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.6, delay: 0.2 }} className={`${manrope_500.className} mt-6 max-w-[720px] text-sm font-medium leading-7 text-white_2 sm:text-base sm:leading-8`}>
+                        Discover carefully selected African and Black entertainment, from stories worth sharing to experiences worth remembering.
+                    </m.p>
+                    <m.div initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.55, delay: 0.3 }} className='mt-8 flex flex-col items-center gap-3 sm:flex-row'>
+                        <Link href='#why-reeplay' className={`${manrope_600.className} inline-flex min-h-12 items-center justify-center rounded-full bg-bgRed px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#d91d1c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bgRed sm:text-base`}>
+                            Discover Reeplay
+                            <Image src='/arrow-left.svg' width={15} height={11} alt='' className='ml-2 h-[11px] w-[15px] object-contain' />
+                        </Link>
+                        <Link href='/support' className={`${manrope_600.className} inline-flex min-h-12 items-center justify-center rounded-full border border-white/25 px-8 py-3 text-sm font-semibold text-gray_white transition-colors hover:border-white/60 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-base`}>
+                            Contact us
+                        </Link>
                     </m.div>
                 </div>
             </Wrapper>
 
-            <div className='pointer-events-none mx-auto h-[280px] lg:h-[460px] flex flex-cols justify-center relative overflow-hidden mt-8 lg:mt-0'>
-                <div style={{ alignSelf: 'center' }} className='bg-black absolute w-[130%]  h-[60px] lg:h-[220px] rounded-[310%] lg:-top-[140px] -top-[50px] z-50 pr-2 ' />
-
-                {/* CAROUSEL HERE */}
-                <div className='w-full z-0 embla'>
-                    <Carousel
-                        option={{ loop: false, align: 'start', dragFree: true }}
-                        delay={4000}
-                        replaceComponent={<>
-                            {ImagesData.map((x, i) => {
-                                const isLastItem = i === ImagesData.length - 1;
-                                return (
-                                    <div key={i}
-                                        style={isLastItem ? { paddingRight: 0 } : {}}
-                                        className='embla__slide sm:pr-5 lg:pr-10'
-                                    >
-                                        <Image
-                                            src={x}
-                                            alt='image carousel'
-                                            width={540}
-                                            height={432}
-                                            className='w-[540px] xl:w-[100%] h-[452px] object-cover'
-                                        />
-
-                                    </div>
-                                )
-                            })}
-                        </>}
-                    />
+            <section aria-label='A glimpse of Reeplay' className='relative mx-auto max-w-[1600px] overflow-hidden py-4 sm:py-8'>
+                <div className='pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-black to-transparent sm:w-28' />
+                <div className='pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-black to-transparent sm:w-28' />
+                <div className='embla pointer-events-none w-full'>
+                    <Carousel option={{ loop: true, align: 'center', dragFree: true }} delay={4500} replaceComponent={
+                        <>
+                            {showcaseImages.map((image) => (
+                                <div key={image.src} className='embla__slide px-2 sm:px-3'>
+                                    <Image src={image.src} alt={image.alt} width={540} height={432} sizes='(max-width: 440px) 92vw, (max-width: 768px) 60vw, 40vw' className='h-[250px] w-full rounded-[24px] object-cover sm:h-[340px] lg:h-[420px]' />
+                                </div>
+                            ))}
+                        </>
+                    } />
                 </div>
-
-                <div style={{ alignSelf: 'center' }} className='bg-black absolute w-[130%] h-[60px] lg:h-[220px] rounded-[270%] -bottom-[25px] lg:-bottom-[155px] -ml-[2px] z-[99px]' />
-
-            </div>
-
-            <div
-                className='mt-7 sm:mt-14 md:mt-24 lg:mt-28'
-            >
-                <Wrapper className='overflow-x-hidden'>
-                    <div className='h-[35px] overflow-hidden mb-2 lg:mb-3'>
-                        <h4
-                            className={`${manrope_600.className} text-sm md:text-base font-semibold text-white_2`}>Brands that have joined the waitlist</h4>
-                    </div>
-
-                    <div>
-                        <div className='w-full z-0 embla pointer-events-none'>
-                            <Carousel
-                                option={{ loop: true, align: 'start' }}
-                                delay={0}
-                                isPlay
-                                replaceComponent={<>
-                                    {brandsImg.map((x, i) => {
-                                        return (
-                                            <m.div key={i}
-                                                initial={{ x: -80, opacity: 0, }}
-                                                animate={{ x: 0, opacity: 1 }}
-                                                transition={{ duration: 0.5, delay: 0.2 * i }}
-                                                className='embla__slide__sm pl-5 lg:pl-10'
-                                            >
-                                                <Image
-                                                    src={x}
-                                                    alt='image carousel'
-                                                    width={86}
-                                                    height={40}
-                                                    className='w-[86px] h-[40px] object-contain'
-                                                />
-                                            </m.div>
-                                        )
-                                    })}
-                                </>}
-                            />
-                        </div>
-
-                    </div>
-
-
-                    <div className='mt-10 mb-16 md:mt-12 lg:mt-16 flex flex-cols md:flex-row flex-wrap md:justify-between md:gap-x-10'>
-                        <h2
-                            className={`${montserrat_800.className} leading-[32px] md:leading-[48px] lg:leading-[56px] mt-5 w-full sm:mx-auto max-w-[95%] md:max-w-[600px] text-2xl md:text-3xl lg:text-[42px] text-gray_white`}>Be Among the first Brands to Broadcast Events
-                            or Tv Shows on Reeplay!</h2>
-
-                        <div
-                            className='mt-5 w-full sm:mx-auto max-w-[99%] md:max-w-[600px]'>
-                            <p className={`${manrope_500.className} leading-[25px] lg:leading-[29px] text-sm md:text-base font-medium text-white_2`}>
-                                Are you a brand or creator, ready to Air your Reality TV Shows, Live concerts,
-                                sports, podcast, weddings or other events to global audience? Join Reeplay <br />
-                                and get early access  benefits like 100 free airtime hours for eligible creators.
-                                Open to Nigerian and The USA!</p>
-
-
-                            <a target='_blank' href="https://airtable.com/apprDXoDC3xnhHED3/pagkXCmtQOARn03fh/form">                                <button onClick={() => setShowModal(!showModal)} className={`${manrope_600.className} font-semibold mt-5 text-base border-b border-[#F3F3F3] pb-1 text-[#F69392]`}>Submit to Waitlist</button>
-                            </a>
-                        </div>
-                    </div>
-                </Wrapper>
-
-            </div>
-
+            </section>
         </main>
     )
 }

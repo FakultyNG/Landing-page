@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import Provider from "@/components/Provider";
 import { Footer, Header } from "@/components";
 
 const geistSans = localFont({
@@ -17,8 +16,47 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "ReePlay Inc",
-  description: "Reeplay is a creator-first platform for Black entertainment. Upload, earn, and reach global audiences with PPV, ads, and live streaming tools built for African storytellers.",
+  metadataBase: new URL("https://reeplay.app"),
+  title: {
+    default: "Reeplay | Black Entertainment, Curated for You",
+    template: "%s | Reeplay",
+  },
+  description: "Discover carefully selected African and Black entertainment on Reeplay—stories and experiences worth watching.",
+  applicationName: "Reeplay",
+  keywords: ["Reeplay", "African entertainment", "Black entertainment", "African streaming"],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: "Reeplay",
+    title: "Reeplay | Black Entertainment, Curated for You",
+    description: "Discover carefully selected African and Black entertainment—stories and experiences worth watching.",
+  },
+  twitter: {
+    card: "summary",
+    title: "Reeplay | Black Entertainment, Curated for You",
+    description: "Discover carefully selected African and Black entertainment—stories and experiences worth watching.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Reeplay",
+  url: "https://reeplay.app",
+  email: "we@reeplay.app",
+  sameAs: [
+    "https://instagram.com/reeplayapp",
+    "https://www.linkedin.com/company/reeplayinc/",
+    "https://facebook.com/reeplayapp",
+    "https://twitter.com/reeplayapp",
+    "https://www.tiktok.com/@reeplayapp",
+  ],
 };
 
 export default function RootLayout({
@@ -31,13 +69,13 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <Provider>
-          <div>
-            <Header />
-            {children}
-            <Footer />
-          </div>
-        </Provider>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c") }}
+        />
+        <Header />
+        {children}
+        <Footer />
       </body>
     </html>
   );

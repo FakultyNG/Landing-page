@@ -1,41 +1,29 @@
-'use client';
-
-import Wrapper from '@/components/Wrapper'
-import { AdvantageSec_Data } from '@/configs/data'
-import { manrope_500, montserrat_700, montserrat_800 } from '@/configs/fonts'
 import Image from 'next/image'
-import React from 'react'
-
-
+import Wrapper from '@/components/Wrapper'
+import { advantageData } from '@/configs/data'
+import { manrope_500, manrope_600, montserrat_700, montserrat_800 } from '@/configs/fonts'
 
 function AdvantageSection() {
     return (
-        <section className='bg-white py-10 md:py-20 lg:pt-32 lg:pb-24'>
+        <section id='why-reeplay' className='scroll-mt-24 bg-white py-16 sm:py-20 lg:py-28'>
             <Wrapper>
-                <h2
-                    className={`${montserrat_800.className} text-black lg:mb-5 font-extrabold text-2xl md:text-4xl lg:text-[42px] leading-[32px] md:leading-[44px] lg:leading-[56px] text-center`}>The Reeplay Advantage</h2>
-                <div className='mt-3 space-y-10 mb-6 lg:gap-x-10 flex flex-wrap items-center justify-evenly'>
-                    {AdvantageSec_Data.map((x, i) => {
-                        return (
-                            <div
-                                key={i}
-                                className='mt-8 w-[276px] flex flex-col items-center'>
-                                <Image
-                                    src={x.icon}
-                                    width={64}
-                                    height={64}
-                                    alt='Icons'
-                                    unoptimized
-                                    className='w-[54px] h-[54px]'
-                                />
-                                <h6 className={`${montserrat_700.className} text-black_1 text-base sm:text-lg md:text-xl text-center font-bold mt-2.5`}>{x.title}</h6>
-                                <p className={`${manrope_500.className} mt-1 leading-5 font-medium text-center text-xs sm:text-sm md:text-base text-black_2`}>{x.description}</p>
+                <div className='mx-auto max-w-[760px] text-center'>
+                    <p className={`${manrope_600.className} text-xs font-semibold uppercase tracking-[0.24em] text-bgRed sm:text-sm`}>Why Reeplay</p>
+                    <h2 className={`${montserrat_800.className} mt-4 text-3xl font-extrabold leading-tight text-black_1 sm:text-4xl lg:text-[46px]`}>Entertainment with intention</h2>
+                    <p className={`${manrope_500.className} mx-auto mt-5 max-w-[650px] text-sm leading-7 text-black_2 sm:text-base`}>Reeplay makes culturally relevant entertainment easier to discover and more rewarding to experience.</p>
+                </div>
+                <div className='mx-auto mt-12 grid max-w-[1120px] gap-5 md:grid-cols-3 lg:mt-16 lg:gap-7'>
+                    {advantageData.map((item) => (
+                        <article key={item.title} className='rounded-[24px] border border-black/10 bg-[#F8F8F8] p-7 sm:p-8'>
+                            <div className='flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-sm'>
+                                <Image src={item.icon} width={32} height={32} alt='' className='h-8 w-8 object-contain' />
                             </div>
-                        )
-                    })}
+                            <h3 className={`${montserrat_700.className} mt-6 text-lg font-bold text-black_1 sm:text-xl`}>{item.title}</h3>
+                            <p className={`${manrope_500.className} mt-3 text-sm leading-7 text-black_2 sm:text-base`}>{item.description}</p>
+                        </article>
+                    ))}
                 </div>
             </Wrapper>
-
         </section>
     )
 }

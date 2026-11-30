@@ -1,4 +1,4 @@
-import { Manrope, Montserrat, Roboto } from "next/font/google";
+import { Manrope, Montserrat } from "next/font/google";
 
 export const manrope_600 = Manrope({
     subsets: ["latin"],

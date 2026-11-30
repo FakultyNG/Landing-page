@@ -1,52 +1,25 @@
 'use client'
 
-import React, { useCallback, useEffect } from 'react'
-import useEmblaCarousel from 'embla-carousel-react';
-import AutoScroll from 'embla-carousel-auto-scroll'
+import useEmblaCarousel from 'embla-carousel-react'
 import Autoplay from 'embla-carousel-autoplay'
-import { EmblaCarouselType, EmblaOptionsType } from 'embla-carousel';
+import type { EmblaOptionsType } from 'embla-carousel'
 
-
-interface Props {
-    delay: number;
-    isPlay?: boolean;
-    replaceComponent: React.JSX.Element;
-    option?: EmblaOptionsType;
-    stop?: boolean;
-    handleFunc?: () => void;
+type CarouselProps = {
+    delay: number
+    replaceComponent: React.JSX.Element
+    option?: EmblaOptionsType
 }
 
-function ImageCarousel({ delay, handleFunc, stop, option, isPlay, replaceComponent }: Props) {
-    const [emblaRef, emblaApi] = useEmblaCarousel(option, [delay > 0 ? Autoplay({ delay }) : AutoScroll({ playOnInit: isPlay })])
-
-    const logSlidesInViewOnce = useCallback((emblaApi: EmblaCarouselType) => {
-        if (handleFunc) handleFunc();
-        emblaApi.off('pointerDown', logSlidesInViewOnce)
-    }, [])
-
-    useEffect(() => {
-        if (!emblaApi || stop === undefined) return
-        if (!stop) {
-            emblaApi?.plugins().autoplay.stop()
-        } else {
-            emblaApi?.plugins().autoplay.play()
-        }
-
-    }, [stop, emblaApi])
-
-    useEffect(() => {
-        if (emblaApi) emblaApi.on('pointerDown', logSlidesInViewOnce)
-    }, [emblaApi])
+function Carousel({ delay, option, replaceComponent }: CarouselProps) {
+    const [emblaRef] = useEmblaCarousel(option, [
+        Autoplay({ delay, stopOnInteraction: false, stopOnMouseEnter: true }),
+    ])
 
     return (
-        <div className="embla__viewport flex flex-col justify-center" ref={emblaRef}>
-            <div
-                className="flex"
-            >
-                {replaceComponent}
-            </div>
+        <div className='embla__viewport' ref={emblaRef}>
+            <div className='flex'>{replaceComponent}</div>
         </div>
     )
 }
 
-export default ImageCarousel
+export default Carousel
