@@ -8,9 +8,9 @@ import Wrapper from '@/components/Wrapper'
 import { manrope_500, manrope_600, montserrat_800 } from '@/configs/fonts'
 
 const showcaseImages = [
-    { src: '/girls.png', alt: 'Friends enjoying entertainment together' },
     { src: '/night.png', alt: 'An evening entertainment experience' },
     { src: '/content-creators.png', alt: 'African storytellers creating entertainment' },
+    { src: '/girls.png', alt: 'Friends enjoying entertainment together' },
     { src: '/lastPic.png', alt: 'A Reeplay entertainment moment' },
 ]
 
@@ -40,20 +40,20 @@ function HeroSection() {
                 </div>
             </Wrapper>
 
-            <section aria-label='A glimpse of Reeplay' className='relative mx-auto max-w-[1600px] overflow-hidden py-4 sm:py-8'>
-                <div className='pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-black to-transparent sm:w-28' />
-                <div className='pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-black to-transparent sm:w-28' />
-                <div className='embla pointer-events-none w-full'>
+            <section aria-label='A glimpse of Reeplay' className='relative mx-auto h-[300px] w-full overflow-hidden sm:h-[390px] lg:h-[520px]'>
+                <div aria-hidden='true' className='pointer-events-none absolute left-1/2 top-[-58px] z-20 h-[88px] w-[130%] -translate-x-1/2 rounded-[50%] bg-black sm:top-[-82px] sm:h-[128px] lg:top-[-142px] lg:h-[220px]' />
+                <div className='embla pointer-events-none h-full w-full'>
                     <Carousel option={{ loop: true, align: 'center', dragFree: true }} delay={4500} replaceComponent={
                         <>
                             {showcaseImages.map((image) => (
-                                <div key={image.src} className='embla__slide px-2 sm:px-3'>
-                                    <Image src={image.src} alt={image.alt} width={540} height={432} sizes='(max-width: 440px) 92vw, (max-width: 768px) 60vw, 40vw' className='h-[250px] w-full rounded-[24px] object-cover sm:h-[340px] lg:h-[420px]' />
+                                <div key={image.src} className='embla__slide pr-3 sm:pr-5 lg:pr-10'>
+                                    <Image src={image.src} alt={image.alt} width={540} height={432} sizes='(max-width: 440px) 88vw, (max-width: 640px) 72vw, 40vw' className='h-[300px] w-full object-cover sm:h-[390px] lg:h-[520px]' />
                                 </div>
                             ))}
                         </>
                     } />
                 </div>
+                <div aria-hidden='true' className='pointer-events-none absolute bottom-[-42px] left-1/2 z-20 h-[76px] w-[130%] -translate-x-1/2 rounded-[50%] bg-black sm:bottom-[-62px] sm:h-[112px] lg:bottom-[-150px] lg:h-[220px]' />
             </section>
         </main>
     )

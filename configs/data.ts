@@ -12,6 +12,6 @@ export const advantageData = [
     {
         title: 'Culture at the centre',
         description: 'Stories, voices, and experiences that reflect the depth of African and global Black culture.',
-        icon: '/globe.svg',
+        icon: '/art.svg',
     },
 ]
