@@ -26,7 +26,7 @@ function HeroSection() {
                         Black entertainment,<br className='hidden sm:block' /> curated for you.
                     </m.h1>
                     <m.p initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.6, delay: 0.2 }} className={`${manrope_500.className} mt-6 max-w-[720px] text-sm font-medium leading-7 text-white_2 sm:text-base sm:leading-8`}>
-                        Discover carefully curated Black and African entertainment, from stories worth sharing to experiences worth remembering. Reeplay offers Black creators priority attention, another distribution channel, access to international audiences and more ways to earn directly from their work.
+                        Discover carefully selected African and Black entertainment, from stories worth sharing to experiences worth remembering.
                     </m.p>
                     <m.div initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.55, delay: 0.3 }} className='mt-8 flex flex-col items-center gap-3 sm:flex-row'>
                         <Link href='#why-reeplay' className={`${manrope_600.className} inline-flex min-h-12 items-center justify-center rounded-full bg-bgRed px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#d91d1c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bgRed sm:text-base`}>
